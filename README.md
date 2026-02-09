@@ -1,33 +1,103 @@
+# Week 5: Hybrid Retrieval
 
-# Week 5: Supervised Fine-Tuning (SFT) I
+**Machine Learning Engineer in Generative AI Era - Professional Homework Repository**
 
-**Machine Learning Engineer in the Generative AI Era — Series 1: Data Engineering**
-
-## 📚 Overview
-
-This week covers **Supervised Fine-Tuning (SFT)** — adapting a pre-trained LLM (like Llama 3/4, Mistral, or Zephyr) to perform specific tasks using labeled data. You’ll learn SFT concepts, dataset formats (especially ChatML), and get hands-on with LoRA, QLoRA, and full fine-tuning using DeepSpeed and TRL. All code and experiments will use cloud GPU infrastructure.
+Build advanced hybrid retrieval combining dense and sparse search methods.
 
 ---
 
-## 🏆 Learning Objectives
+## � Table of Contents
 
-- Understand what SFT is and why it matters.
-- Learn the ChatML data format for multi-turn LLM training.
-- Compare **Full Fine-Tuning** vs. **LoRA/QLoRA/LowRA** approaches.
-- Get practical experience with HuggingFace TRL, DeepSpeed, and PEFT.
-- Fine-tune LLMs using open datasets and evaluate results.
-- Grasp the differences in efficiency, resource requirements, and use cases for each SFT method.
+- [Overview](#overview)
+- [Learning Objectives](#learning-objectives)
+- [Installation](#installation)
+- [Repository Structure](#repository-structure)
+- [Grading Rubric](#grading-rubric)
+- [Resources](#resources)
 
 ---
 
-## 🛠️ Environment & Prerequisites
+## Overview
 
-1. **Inference AI Account**:  
-   Sign up at [Inference AI Console](https://console.inference.ai/).  
-   Set up your GPU server (recommended: A100 80GB/H100, SSH enabled).
+### What You'll Build
 
-2. **SSH Setup**:  
-   Generate or find your SSH key (`cat ~/.ssh/id_rsa.pub`) and add it to your server via the console.
+Extend Week 4's dense retrieval with:
+- **BM25 Sparse Search** for keyword matching
+- **SQLite FTS5** full-text search
+- **Rank Fusion** combining dense + sparse
+- **Metadata Filtering** by date, category, author
+- **Improved Recall** through hybrid approach
+
+### Why This Matters
+
+Dense-only retrieval misses keyword matches. Hybrid retrieval combines semantic similarity (dense) with exact matching (sparse) for superior performance.
+
+### Time Estimate
+
+- **Core Assignment:** 10-14 hours
+- **Total:** 10-14 hours
+
+---
+
+## Learning Objectives
+
+1. **✓ Implement BM25 Search**
+2. **✓ Build SQLite FTS5 Index**
+3. **✓ Rank Fusion Algorithms**
+4. **✓ Metadata Filtering**
+5. **✓ Evaluate Hybrid Performance**
+
+---
+
+## Installation
+
+```bash
+cd Week5_Homework
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+---
+
+## Repository Structure
+
+```
+Week5_Homework/
+├── notebooks/              # 8 modular notebooks
+├── src/                    # Hybrid retrieval modules
+├── outputs/                # Deliverables
+└── data/                   # Indices and databases
+```
+
+---
+
+## Grading Rubric
+
+**Total Points: 100**
+
+| Component | Points | Criteria |
+|-----------|--------|----------|
+| BM25 Implementation | 20 | Working sparse search |
+| FTS5 Integration | 20 | SQLite full-text index |
+| Rank Fusion | 20 | Multiple fusion methods |
+| Metadata Filtering | 15 | Date, category filters |
+| Evaluation | 15 | Recall improvement shown |
+| Code Quality | 10 | Clean, documented code |
+
+---
+
+## Resources
+
+- **BM25:** Okapi BM25 algorithm
+- **SQLite FTS5:** Full-text search
+- **Rank Fusion:** Reciprocal Rank Fusion
+
+---
+
+**Version:** 1.0.0  
+**Maintained by:** Course Staff
 
 3. **Remote Access Example**:
    ```sh
